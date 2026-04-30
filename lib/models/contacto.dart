@@ -3,21 +3,30 @@ class Contacto {
   String nombre;
   String telefono;
 
-  Contacto({this.id, required this.nombre, required this.telefono});
+  Contacto({
+    this.id,
+    required this.nombre,
+    required this.telefono,
+  });
 
-  Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'nombre': nombre,
-      'telefono': telefono,
-    };
-  }
-
-  factory Contacto.fromMap(Map<String, dynamic> map) {
+  factory Contacto.fromJson(Map<String, dynamic> json) {
     return Contacto(
-      id: map['id'],
-      nombre: map['nombre'],
-      telefono: map['telefono'],
+      id: int.tryParse(json['id'].toString()),
+      nombre: json['nombre'],
+      telefono: json['telefono'],
     );
   }
+
+  Map<String, dynamic> toJson() {
+      return {
+        if (id != null) 'id': id.toString(),
+        'nombre': nombre,
+        'telefono': telefono,
+      };
+    }
 }
+
+
+
+
+
